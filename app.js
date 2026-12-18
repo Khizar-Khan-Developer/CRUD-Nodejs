@@ -61,6 +61,10 @@ const authLimiter = rateLimit({
 
 app.use(cookieParser());
 app.use(express.json({ limit: '10kb' }));
+app.use(cookieParser());
+app.use(express.json({ limit: '10kb' }));
+app.use(express.static('public'));  // Serve frontend static files
+app.use(globalLimiter);
 app.use(globalLimiter);
 
 // Health check endpoint
